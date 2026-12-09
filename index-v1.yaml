@@ -2585,12 +2585,16 @@
   :file: data/ecma-403-1.yaml
 - :id:
     :id: ECMA-404
-    :ed: '2'
-  :file: data/ecma-404-2.yaml
+    :ed: '3'
+  :file: data/ecma-404-3.yaml
 - :id:
     :id: ECMA-404
     :ed: '1'
   :file: data/ecma-404-1.yaml
+- :id:
+    :id: ECMA-404
+    :ed: '2'
+  :file: data/ecma-404-2.yaml
 - :id:
     :id: ECMA-405
     :ed: '1'
@@ -2777,6 +2781,10 @@
   :file: data/ecma-422-1.yaml
 - :id:
     :id: ECMA-423
+    :ed: '2'
+  :file: data/ecma-423-2.yaml
+- :id:
+    :id: ECMA-423
     :ed: '1'
   :file: data/ecma-423-1.yaml
 - :id:
@@ -2799,6 +2807,10 @@
     :id: ECMA-426
     :ed: '1'
   :file: data/ecma-426-1.yaml
+- :id:
+    :id: ECMA-427
+    :ed: '2'
+  :file: data/ecma-427-2.yaml
 - :id:
     :id: ECMA-427
     :ed: '1'
@@ -2843,6 +2855,14 @@
     :id: ECMA-434
     :ed: '1'
   :file: data/ecma-434-1.yaml
+- :id:
+    :id: ECMA-435
+    :ed: '1'
+  :file: data/ecma-435-1.yaml
+- :id:
+    :id: ECMA-436
+    :ed: '1'
+  :file: data/ecma-436-1.yaml
 - :id:
     :id: ECMA TR/46
     :ed: '1'

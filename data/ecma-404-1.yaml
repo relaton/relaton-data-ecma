@@ -54,6 +54,22 @@ relation:
       at: 2013-10
     edition:
       content: '1'
+- type: updates
+  bibitem:
+    formattedref:
+      content: ECMA-404
+    source:
+    - type: pdf
+      content: https://ecma-international.org/wp-content/uploads/ECMA-404_2nd_edition_december_2017.pdf
+    docidentifier:
+    - content: ECMA-404
+      type: ECMA
+      primary: true
+    date:
+    - type: published
+      at: 2017-12
+    edition:
+      content: '2'
 place:
 - city: Geneva
 ext:

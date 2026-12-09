@@ -1,0 +1,49 @@
+---
+id: ECMA436
+schema_version: v1.5.6
+type: standard
+title:
+- language: en
+  script: Latn
+  content: Version Range Specifier (VERS) specification
+source:
+- type: src
+  content: https://ecma-international.org/publications-and-standards/standards/ecma-436/
+- type: pdf
+  content: https://ecma-international.org/wp-content/uploads/ECMA-436_1st_edition_-december_2026.pdf
+docidentifier:
+- content: ECMA-436
+  type: ECMA
+  primary: true
+date:
+- type: published
+  at: 2026-12
+contributor:
+- role:
+  - type: publisher
+  organization:
+    name:
+    - language: en
+      script: Latn
+      content: Ecma International
+edition:
+  content: '1'
+language:
+- en
+script:
+- Latn
+abstract:
+- language: en
+  script: Latn
+  content: |-
+    This Standard defines the Version Range Specifier (VERS) syntax for specifying a software version range notation as a compact alternative to enumerating a list of software versions.
+    The primary use cases for VERS are identifying software package versions that are impacted by a vulnerability and analysing software package version dependencies.
+    A VERS notation is a valid URI composed of two components to identify a software package. The VERS type component defines the ecosystem-specific structure and meaning for the VERS constraints component. This Standard specifies the syntax for VERS and the schema for defining VERS types, but it does not include any specific VERS type definitions.
+    This edition of ECMA-436 supports linear versioning where the software versions do not branch to form a tree of versions. For tree-based versioning with branches, a possible solution is to use multiple VERS until direct support for tree use cases is implemented in a future version of this Standard.
+place:
+- city: Geneva
+ext:
+  schema_version: v1.0.0
+  doctype:
+    content: document
+  flavor: ecma

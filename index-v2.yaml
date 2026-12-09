@@ -3247,13 +3247,18 @@
 - :id:
     _type: pubid:ecma:standard
     number: '404'
-    edition: '2'
-  :file: data/ecma-404-2.yaml
+    edition: '3'
+  :file: data/ecma-404-3.yaml
 - :id:
     _type: pubid:ecma:standard
     number: '404'
     edition: '1'
   :file: data/ecma-404-1.yaml
+- :id:
+    _type: pubid:ecma:standard
+    number: '404'
+    edition: '2'
+  :file: data/ecma-404-2.yaml
 - :id:
     _type: pubid:ecma:standard
     number: '405'
@@ -3492,6 +3497,11 @@
 - :id:
     _type: pubid:ecma:standard
     number: '423'
+    edition: '2'
+  :file: data/ecma-423-2.yaml
+- :id:
+    _type: pubid:ecma:standard
+    number: '423'
     edition: '1'
   :file: data/ecma-423-1.yaml
 - :id:
@@ -3519,6 +3529,11 @@
     number: '426'
     edition: '1'
   :file: data/ecma-426-1.yaml
+- :id:
+    _type: pubid:ecma:standard
+    number: '427'
+    edition: '2'
+  :file: data/ecma-427-2.yaml
 - :id:
     _type: pubid:ecma:standard
     number: '427'
@@ -3574,6 +3589,16 @@
     number: '434'
     edition: '1'
   :file: data/ecma-434-1.yaml
+- :id:
+    _type: pubid:ecma:standard
+    number: '435'
+    edition: '1'
+  :file: data/ecma-435-1.yaml
+- :id:
+    _type: pubid:ecma:standard
+    number: '436'
+    edition: '1'
+  :file: data/ecma-436-1.yaml
 - :id:
     _type: pubid:ecma:technical-report
     number: '46'
