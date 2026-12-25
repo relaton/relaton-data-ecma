@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "index": "index-v2",
+  "sha256": "a49c9bf0f8c5f577cfa0f631e179a7a54f4263981ac407c0a8f64530e9f6c4d7",
+  "bytes": 2969,
+  "count": 423,
+  "generated": "2026-12-25T04:20:00Z",
+  "source_revision": "e4c51405d053ae08d57a8727641d1c7c6e7fbac8",
+  "run_id": "51722241795",
+  "repository": "relaton/relaton-data-ecma"
+}
