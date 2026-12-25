@@ -1,70 +1,49 @@
-# Inlined from relaton/support/.github/workflows/crawler.yml@main.
-# Edit it here; cimas does not generate this file any more.
 name: Crawler
 
+# Scheduled or by hand, and nothing else. A crawl is expensive — the largest
+# flavors hold tens to hundreds of thousands of documents (relaton-data-3gpp
+# 88k, relaton-data-ids 166,658) — so it should start only when there is reason
+# to believe upstream has changed.
+#
+# Dropped `pull_request`: the shared crawler.yml gates its "Push data" step on
+# `github.event_name != 'pull_request'`, so a PR crawl fetched an entire corpus
+# and then discarded it.
+#
+# Dropped `push`: a push to the default branch re-ran a crawl that the cron
+# below would run anyway, and `workflow_dispatch` covers the case where one is
+# wanted sooner (it also takes the extra args a cron run cannot pass).
+#
+# What that costs, and it is worth knowing before editing this repo's own
+# crawler.rb: the PR run was the only NON-MUTATING way to exercise a change to
+# it. A `workflow_dispatch` run is not gated by the step above, so it commits
+# and pushes the crawled corpus to whatever branch it runs on.
 on:
   schedule:
-  - cron: '0 14 * * *'
+  # Off-minute: GitHub load-sheds whole-minute-0 crons by hours (relaton
+  # contract.yml#173, relaton corpus.yml#566) — the crawls were firing
+  # well past 14:00 UTC fleet-wide.
+  - cron: '37 14 * * *'
   workflow_dispatch:
     inputs:
       args:
-        description: Extra args to pass to crawler.rb script.
+        description: Extra args to pass to crawler.rb script
         required: false
         default: ''
-        type: string
 
 jobs:
   crawl:
-    name: Documents fetching
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      # workaround for https://github.com/actions/runner-images/issues/37
-      - run: |
-          sudo apt-get update
-          sudo apt-get install libcurl4-openssl-dev
-
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: 3.4
-          bundler-cache: true
-
-      - run: |
-          bundle exec ruby crawler.rb ${{ inputs.args }}
-
-      - name: Diff data
-        id: diff
-        run: |
-          git add index*.yaml || true
-
-          if [ $(git diff --name-only HEAD | grep -vE '\.zip$' | wc -l) -eq 0 ]
-          then
-            echo "Data not changed. Skip commit"
-            echo "skip_commit=true" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-
-          [ -d data ] && echo data/* | xargs git add
-          git add -u data/
-
-          shopt -s nullglob # https://stackoverflow.com/a/31054582/902217
-          for yaml in index*.yaml; do
-            zip_name="${yaml%.*}.zip"
-            if ! git diff --staged --quiet HEAD -- "${yaml}"; then
-              zip "${zip_name}" "${yaml}"
-              git add "${zip_name}" "${yaml}"
-            else
-              git checkout HEAD -- "${zip_name}" 2>/dev/null || true
-            fi
-          done
-
-          echo "skip_commit=false" >> $GITHUB_OUTPUT
-
-      - if: steps.diff.outputs.skip_commit != 'true'
-        name: Push data
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-
-          git diff --staged --quiet || (git commit -m 'update documents' && git push)
+    # Required, not hardening. The shared crawler.yml's "Push data" step runs
+    # `git commit` + `git push` with the credentials actions/checkout persists,
+    # i.e. GITHUB_TOKEN — and a caller granting less caps what the called
+    # workflow gets. With only `contents: read` the crawl still runs to
+    # completion (166,658 documents on the largest flavor) and then fails on the
+    # push, having thrown the whole corpus away.
+    #
+    # The grant cannot live in crawler.yml itself: a called workflow's
+    # `permissions:` can only downgrade the caller's. Pinned by
+    # spec/data_deploy_caller_template_spec.rb.
+    permissions:
+      contents: write
+    uses: relaton/support/.github/workflows/crawler.yml@main
+    with:
+      args: ${{ github.event.inputs.args }}
