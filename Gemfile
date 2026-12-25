@@ -11,12 +11,10 @@ source 'https://rubygems.org'
 # remote churns many transient feature branches, so a later `bundle update` can
 # fail fetching a branch that has since been deleted.
 #
-# NOTE: `main` does not carry the ECMA index-v2 work yet. While that is true,
-# `Relaton::Ecma::INDEXFILE` is "index-v1", the gem writes that file itself, and
-# `IndexV1.write` correctly declines -- so no `index-v2.yaml` is produced and the
-# committed `index-v2.yaml`/`.zip` are not refreshed by a crawl. Repointing this
-# at `relaton/relaton@feat/ecma-index-v2-producer`, once that branch is pushed
-# and merged, is what turns the derivation on.
+# NOTE: `main` carries the ECMA index-v2 work now — `Relaton::Ecma::INDEXFILE`
+# is "index-v2", and the flavor's own fetcher builds the index key from the
+# MODEL (`Relaton::Ecma::DataFetcher#index_id`: the number, plus the record's
+# `edition` and its `volume` locality), never from a rendered string.
 gem 'relaton', git: 'https://github.com/relaton/relaton.git', branch: 'main'
 
 # This repo has to pin pubid itself: bundler reads a git gem's gemspec, never
@@ -30,10 +28,10 @@ gem 'relaton', git: 'https://github.com/relaton/relaton.git', branch: 'main'
 # name -- at which point the pin would silently resolve to a different
 # repository instead of failing.
 #
-# NOTE: `main` does not carry `Pubid::Ecma::Identifier#volume` yet (it lives on
-# `feat/ecma-edition-and-volume`, commit 49adb773). Until that merges,
-# `spec/derive_index_v1_spec.rb` fails on the volume examples, and a v2 index
-# built without it keys 421 distinct ids instead of 804.
+# NOTE: `main` carries `Pubid::Ecma::Identifier#volume` and `#edition`, and
+# `#to_s` renders BOTH by default (`"ECMA-100 ed2"`, `"ECMA-269 ed3 vol1"`); the
+# v1 index opts out of them with `to_s(with_edition: false, with_volume: false)`
+# and keys them beside the bare id instead.
 gem 'pubid', git: 'https://github.com/pubid/pubid.git', branch: 'main'
 
 group :development, :test do
