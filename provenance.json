@@ -1,9 +1,9 @@
 {
   "repository": "relaton/relaton-data-ecma",
   "workflow": "Crawler",
-  "run_id": "51993970954",
+  "run_id": "52156663134",
   "run_attempt": "1",
-  "source_revision": "cd37ffee1664749add40a8b86d9b9ceb76d691ca",
+  "source_revision": "f6f6b7db4212d3611a3e7ea9236503f370533aa3",
   "crawler": "bundle exec relaton-fetch ecma",
-  "crawled_at": "2026-12-26T19:11:40Z"
+  "crawled_at": "2026-12-27T19:13:29Z"
 }
